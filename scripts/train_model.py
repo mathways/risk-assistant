@@ -1,9 +1,6 @@
 from pathlib import Path
 import sys
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-
 import joblib
 import numpy as np
 import pandas as pd
@@ -11,9 +8,17 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
 from app.services.model import FEATURE_COLUMNS
 
-MODEL_PATH = Path(__file__).resolve().parents[1] / "app" / "models" / "fraud_model.joblib"
+MODEL_PATH = (
+    Path(__file__).resolve().parents[1]
+    / "app"
+    / "models"
+    / "fraud_model.joblib"
+)
 
 
 def build_dataset(rows: int = 5000, seed: int = 42) -> tuple[pd.DataFrame, np.ndarray]:
@@ -32,12 +37,13 @@ def build_dataset(rows: int = 5000, seed: int = 42) -> tuple[pd.DataFrame, np.nd
     risk_signal = (
         0.32 * (amount_ratio > 6)
         + 0.25 * (previous_declines_24h >= 3)
-        + 0.2 * (transactions_last_hour >= 5)
+        + 0.20 * (transactions_last_hour >= 5)
         + 0.16 * (device_trust_score < 0.45)
         + 0.12 * (is_international == 1)
-        + 0.1 * (hour <= 5)
-        + 0.1 * (user_age_days < 14)
+        + 0.10 * (hour <= 5)
+        + 0.10 * (user_age_days < 14)
     )
+
     noise = rng.normal(0, 0.08, size=rows)
     y = ((risk_signal + noise) > 0.32).astype(int)
 
@@ -55,20 +61,25 @@ def build_dataset(rows: int = 5000, seed: int = 42) -> tuple[pd.DataFrame, np.nd
         },
         columns=FEATURE_COLUMNS,
     )
+
     return data, y
 
 
 def train() -> None:
     x, y = build_dataset()
+
     pipeline = Pipeline(
         steps=[
             ("scaler", StandardScaler()),
             ("classifier", LogisticRegression(max_iter=1000, random_state=42)),
         ]
     )
+
     pipeline.fit(x, y)
+
     MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
     joblib.dump(pipeline, MODEL_PATH)
+
     print(f"Saved model to {MODEL_PATH}")
 
 
