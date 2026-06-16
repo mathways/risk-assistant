@@ -1,5 +1,4 @@
 from pathlib import Path
-import sys
 
 import joblib
 import numpy as np
@@ -8,15 +7,19 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+MODEL_PATH = Path(__file__).resolve().parents[1] / "app" / "models" / "fraud_model.joblib"
 
-MODEL_PATH = (
-    Path(__file__).resolve().parents[1]
-    / "app"
-    / "models"
-    / "fraud_model.joblib"
-)
+FEATURE_COLUMNS = [
+    "amount",
+    "hour",
+    "user_age_days",
+    "avg_transaction_amount",
+    "previous_declines_24h",
+    "transactions_last_hour",
+    "is_international",
+    "device_trust_score",
+    "amount_ratio",
+]
 
 
 def build_dataset(rows: int = 5000, seed: int = 42) -> tuple[pd.DataFrame, np.ndarray]:
