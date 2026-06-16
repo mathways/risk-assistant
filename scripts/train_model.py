@@ -11,8 +11,6 @@ from sklearn.preprocessing import StandardScaler
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from app.services.model import FEATURE_COLUMNS
-
 MODEL_PATH = (
     Path(__file__).resolve().parents[1]
     / "app"
