@@ -1,12 +1,3 @@
-# FinTech Risk Assistant
-
-A portfolio project for a Software Engineer role in banking or FinTech.
-
-The project combines backend engineering, ML-based transaction risk scoring, QA/testing discipline, and optional LLM-powered explanations.
-It is intentionally small enough to understand quickly, but structured like a real engineering repository.
-
-## Features
-
 - REST API with FastAPI
 - Transaction fraud/risk scoring
 - Rule-based risk engine with explainable triggers
@@ -18,11 +9,6 @@ It is intentionally small enough to understand quickly, but structured like a re
 - GitHub Actions CI
 - Small Go client that calls the API
 
-## Why this project is useful
-
-Banks and FinTech companies care about reliability, explainability, risk control, clean APIs, and tests. This project demonstrates all of these in one repository.
-
-## Tech stack
 
 - Python 3.11+
 - FastAPI
@@ -34,7 +20,7 @@ Banks and FinTech companies care about reliability, explainability, risk control
 - Pytest
 - Go, for a small API client
 
-## Quick start
+Quick start
 
 ```bash
 python -m venv .venv
@@ -131,6 +117,3 @@ cd go-client
 go run main.go
 ```
 
-## Portfolio CV bullet
-
-FinTech Risk Assistant: built a FastAPI-based transaction risk scoring service with rule-based fraud triggers, synthetic ML model training, OpenAI/LangChain-powered explanations, Docker, tests, CI, and a small Go API client.
